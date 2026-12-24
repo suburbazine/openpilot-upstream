@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+os.environ.setdefault('QCOM_GPU_PRIO', '2')
 import base64
 from openpilot.selfdrive.modeld.helpers import MODELS_DIR, load_oob
 from tinygrad.device import Device

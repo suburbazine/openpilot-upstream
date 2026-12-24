@@ -587,13 +587,13 @@ class TestHardwareMainlineGovernors(unittest.TestCase):
       with mock.patch.dict(os.environ, {}, clear=True):
         writes.clear()
         fn(False)
-        self.assertIn(("simple_ondemand", "/sys/class/devfreq/5000000.gpu/governor"), writes)
+        self.assertIn(("performance", "/sys/class/devfreq/5000000.gpu/governor"), writes)
         self.assertIn(("710000000", "/sys/class/devfreq/5000000.gpu/max_freq"), writes)
 
-      with mock.patch.dict(os.environ, {"QCOM_GPU_GOV": "performance", "QCOM_GPU_MAX_FREQ": "596000000"}, clear=True):
+      with mock.patch.dict(os.environ, {"QCOM_GPU_GOV": "simple_ondemand", "QCOM_GPU_MAX_FREQ": "596000000"}, clear=True):
         writes.clear()
         fn(False)
-        self.assertIn(("performance", "/sys/class/devfreq/5000000.gpu/governor"), writes)
+        self.assertIn(("simple_ondemand", "/sys/class/devfreq/5000000.gpu/governor"), writes)
         self.assertIn(("596000000", "/sys/class/devfreq/5000000.gpu/max_freq"), writes)
 
       with mock.patch.dict(os.environ, {"QCOM_GPU_GOV": "performance", "QCOM_GPU_MAX_FREQ": "675"}, clear=True):
